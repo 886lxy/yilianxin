@@ -132,7 +132,7 @@ export default function App() {
     }
   };
 
-  const fileSlug = (title || t.appName).toLocaleLowerCase('tr').replace(/[^a-z0-9ğüşıöç\u4e00-\u9fa5]+/gi, '-').replace(/^-|-$/g, '') || 'yuk-plani';
+  const fileSlug = (title || t.appName).toLocaleLowerCase('tr').replace(/[^a-z0-9ğüşıöç\u4e00-\u9fa5]+/gi, '-').replace(/^-|-$/g, '') || 'yilianxin';
 
   const changeLang = (next: Lang) => {
     setLang(next);
@@ -310,7 +310,7 @@ export default function App() {
           {result && <Summary vehicle={vehicle} result={result} items={items} t={t} lang={lang} />}
           <footer className="site-foot">
             <span>{t.footer}</span>
-            <a href="https://github.com/886lxy/yuk-plani">GitHub</a>
+            <a href="https://github.com/886lxy/yilianxin">GitHub</a>
           </footer>
         </main>
       </div>

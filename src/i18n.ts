@@ -3,7 +3,7 @@ import type { ItemKind, UnplacedReason } from './lib/types';
 export type Lang = 'tr' | 'en' | 'zh';
 
 const tr = {
-  appName: 'Yük Planı',
+  appName: 'Yilianxin',
   tagline: 'Tır, kamyon ve konteyner için 3D yükleme planı',
   planTitle: 'Plan adı',
   planTitlePlaceholder: 'Örn. Bursa – Ankara seferi',
@@ -137,14 +137,14 @@ const tr = {
     position: 'Konum',
     unloadOrder: 'Boşaltma: önce 1. durak, kapıya en yakın yükler.',
     signature: 'Yükleyen / Şoför imza',
-    generated: 'Yük Planı ile hazırlandı',
+    generated: 'Yilianxin ile hazırlandı',
   },
 };
 
 export type Dict = typeof tr;
 
 const en: Dict = {
-  appName: 'Yük Planı',
+  appName: 'Yilianxin',
   tagline: '3D load planner for trucks, trailers and containers',
   planTitle: 'Plan name',
   planTitlePlaceholder: 'e.g. Bursa – Ankara run',
@@ -269,12 +269,12 @@ const en: Dict = {
     position: 'Position',
     unloadOrder: 'Unloading: stop 1 first, nearest the door.',
     signature: 'Loaded by / Driver signature',
-    generated: 'Prepared with Yük Planı',
+    generated: 'Prepared with Yilianxin',
   },
 };
 
 const zh: Dict = {
-  appName: 'Yük Planı',
+  appName: 'Yilianxin',
   tagline: '卡车、挂车与集装箱 3D 装柜规划',
   planTitle: '方案名称',
   planTitlePlaceholder: '例如：宁波 – 洛杉矶 40HQ 出货',
@@ -404,7 +404,7 @@ const zh: Dict = {
     position: '摆放位置',
     unloadOrder: '卸货顺序：第 1 卸货点最靠近柜门，优先卸货。',
     signature: '装柜人 / 司机签字',
-    generated: '由 Yük Planı 生成',
+    generated: '由 Yilianxin 生成',
   },
 };
 

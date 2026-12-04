@@ -2,7 +2,7 @@
   <img src="public/favicon.svg" width="72" height="72" alt="">
 </p>
 
-<h1 align="center">Yük Planı</h1>
+<h1 align="center">Yilianxin</h1>
 
 <p align="center">
   <strong>Plan how pallets and cartons fit into a truck, trailer or container, and see it in 3D before the forklift moves.</strong><br>
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://886lxy.github.io/yuk-plani/"><b>Live demo</b></a> ·
+  <a href="https://886lxy.github.io/yilianxin/"><b>Live demo</b></a> ·
   <a href="README.tr.md">Türkçe</a> ·
   <a href="#features">Features</a> ·
   <a href="#how-the-planner-works">How it works</a> ·
@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/886lxy/yuk-plani/actions/workflows/ci.yml"><img src="https://github.com/886lxy/yuk-plani/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/886lxy/yilianxin/actions/workflows/ci.yml"><img src="https://github.com/886lxy/yilianxin/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-f2b10c" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/backend-none-2c7a4d" alt="No backend">
 </p>
@@ -33,7 +33,7 @@ On a loading dock, the plan usually lives in someone's head. Will the 13.6 m tra
 
 Good load-planning software exists, but it is paid and usually built for large shippers. Open-source options are thin: [Stack Solver](https://github.com/vladm7/stack-solver) is Windows-only and plans single pallets, with truck loading still on its roadmap; most others are prototypes.
 
-Yük Planı is the free, browser-based version for everyday dispatch work:
+Yilianxin is the free, browser-based version for everyday dispatch work:
 
 - **Delivery order built in.** Cargo for later stops goes deeper, and nothing for a later stop ever ends up between earlier cargo and the door.
 - **Speaks the dock's language.** Loading metres (LDM), Euro and industrial pallets, "can carry load on top", 90° turning, kingpin and axle load.
@@ -119,8 +119,8 @@ Every test plan is checked by an independent validator for bounds, overlap, supp
 Requirements: Node.js 22+.
 
 ```bash
-git clone https://github.com/886lxy/yuk-plani.git
-cd yuk-plani
+git clone https://github.com/886lxy/yilianxin.git
+cd yilianxin
 npm ci
 npm run dev        # http://localhost:5173
 npm test           # planner, rules, import, share links
@@ -150,7 +150,7 @@ src/components/      3D view (three.js, loaded on demand), ruler, cargo list, pr
 - [ ] Load securing hints (gaps, straps, airbags)
 - [ ] Installable offline app (PWA)
 
-Ideas and real loads that plan badly are welcome as [issues](https://github.com/886lxy/yuk-plani/issues). A share link reproduces a plan exactly.
+Ideas and real loads that plan badly are welcome as [issues](https://github.com/886lxy/yilianxin/issues). A share link reproduces a plan exactly.
 
 ## License and credits
 

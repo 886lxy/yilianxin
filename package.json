@@ -1,5 +1,5 @@
 {
-  "name": "yuk-plani",
+  "name": "yilianxin",
   "private": true,
   "version": "0.2.0",
   "description": "Open-source 3D load planner for trucks, semi-trailers and containers: pallets, stacking rules, delivery order, loading meters and weight balance. Runs in your browser.",
@@ -8,7 +8,7 @@
   "author": "886lxy (https://github.com/886lxy)",
   "repository": {
     "type": "git",
-    "url": "https://github.com/886lxy/yuk-plani.git"
+    "url": "https://github.com/886lxy/yilianxin.git"
   },
   "keywords": [
     "load-planning",

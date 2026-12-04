@@ -2,7 +2,7 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
-// `base` comes from the environment so the same build works on GitHub Pages (/yuk-plani/) and locally (/).
+// `base` comes from the environment so the same build works on GitHub Pages (/yilianxin/) and locally (/).
 export default defineConfig({
   base: process.env.VITE_BASE ?? '/',
   plugins: [react()],

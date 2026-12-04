@@ -2,7 +2,7 @@
   <img src="public/favicon.svg" width="72" height="72" alt="">
 </p>
 
-<h1 align="center">Yük Planı</h1>
+<h1 align="center">Yilianxin</h1>
 
 <p align="center">
   <strong>Paletlerin ve kolilerin tıra, kamyona ya da konteynere nasıl sığacağını planlayın; forklift kıpırdamadan 3D olarak görün.</strong><br>
@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://886lxy.github.io/yuk-plani/"><b>Canlı demo</b></a> ·
+  <a href="https://886lxy.github.io/yilianxin/"><b>Canlı demo</b></a> ·
   <a href="README.md">English</a> ·
   <a href="#özellikler">Özellikler</a> ·
   <a href="#planlayıcı-nasıl-çalışır">Nasıl çalışır</a> ·
@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/886lxy/yuk-plani/actions/workflows/ci.yml"><img src="https://github.com/886lxy/yuk-plani/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/886lxy/yilianxin/actions/workflows/ci.yml"><img src="https://github.com/886lxy/yilianxin/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/lisans-MIT-f2b10c" alt="MIT lisansı"></a>
   <img src="https://img.shields.io/badge/sunucu-yok-2c7a4d" alt="Sunucu yok">
 </p>
@@ -33,7 +33,7 @@ Sevkiyat rampasında yükleme planı genelde birinin kafasında olur. Bu sipari�
 
 İyi yük planlama yazılımları var ama ücretliler ve çoğunlukla büyük gönderenler için yapılmışlar. Açık kaynak tarafı zayıf: [Stack Solver](https://github.com/vladm7/stack-solver) yalnızca Windows'ta çalışıyor ve tek palet planlıyor, tır yüklemesi hâlâ yapılacaklar listesinde; diğerlerinin çoğu prototip.
 
-Yük Planı, günlük sevkiyat işi için ücretsiz ve tarayıcıda çalışan sürüm:
+Yilianxin, günlük sevkiyat işi için ücretsiz ve tarayıcıda çalışan sürüm:
 
 - **Teslimat sırası işin içinde.** Sonraki durakların yükü daha içeri girer; sonraki bir durağın yükü hiçbir zaman önce inecek yük ile kapı arasına girmez.
 - **Rampanın dilini konuşur.** Yükleme metresi (LDM), Euro ve endüstriyel palet, "üstüne yük konabilir", 90° döndürme, şkemle pimi ve dingil yükü.
@@ -119,8 +119,8 @@ Testlerdeki her plan; kasa sınırı, çakışma, destek, istiflenebilirlik, kap
 Gereksinim: Node.js 22+.
 
 ```bash
-git clone https://github.com/886lxy/yuk-plani.git
-cd yuk-plani
+git clone https://github.com/886lxy/yilianxin.git
+cd yilianxin
 npm ci
 npm run dev        # http://localhost:5173
 npm test           # planlayıcı, kurallar, içe aktarma, paylaşım linkleri
@@ -150,7 +150,7 @@ src/components/      3D görünüm (three.js, gerektiğinde yüklenir), cetvel, 
 - [ ] Yük emniyeti ipuçları (boşluk, spanzet, hava yastığı)
 - [ ] Çevrim dışı kurulabilir uygulama (PWA)
 
-Fikirler ve kötü planlanan gerçek yükler [issue](https://github.com/886lxy/yuk-plani/issues) olarak çok değerli. Paylaşım linki bir planı birebir yeniden üretir.
+Fikirler ve kötü planlanan gerçek yükler [issue](https://github.com/886lxy/yilianxin/issues) olarak çok değerli. Paylaşım linki bir planı birebir yeniden üretir.
 
 ## Lisans ve teşekkür
 
