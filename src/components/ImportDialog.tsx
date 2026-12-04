@@ -36,10 +36,11 @@ export function ImportDialog({ open, onClose, onImport, colorOffset, t, lang }: 
 
   const template = () => {
     const sample = [
-      { ...itemFromTemplate('euro', lang === 'tr' ? 'Akü paleti' : 'Battery pallet', 0), quantity: 8, weight: 720, stop: 2 },
-      { ...itemFromTemplate('box', lang === 'tr' ? 'Filtre kolisi' : 'Filter carton', 1), quantity: 40, stop: 1 },
+      { ...itemFromTemplate('euro', lang === 'tr' ? 'Akü paleti' : lang === 'zh' ? '蓄电池托盘' : 'Battery pallet', 0), quantity: 8, weight: 720, stop: 2 },
+      { ...itemFromTemplate('box', lang === 'tr' ? 'Filtre kolisi' : lang === 'zh' ? '滤清器纸箱' : 'Filter carton', 1), quantity: 40, stop: 1 },
     ];
-    download(toCsv(sample, lang), lang === 'tr' ? 'yuk-listesi-sablon.csv' : 'cargo-list-template.csv', 'text/csv;charset=utf-8');
+    const filename = lang === 'tr' ? 'yuk-listesi-sablon.csv' : lang === 'zh' ? '装柜货物清单模板.csv' : 'cargo-list-template.csv';
+    download(toCsv(sample, lang), filename, 'text/csv;charset=utf-8');
   };
 
   return (

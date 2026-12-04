@@ -12,16 +12,16 @@ type Field = 'name' | 'length' | 'width' | 'height' | 'weight' | 'quantity' | 's
 const ORDER: Field[] = ['name', 'length', 'width', 'height', 'weight', 'quantity', 'stackable', 'rotatable', 'stop'];
 
 const SYNONYMS: Record<Field, string[]> = {
-  name: ['ad', 'adı', 'ürün', 'urun', 'yük', 'yuk', 'açıklama', 'name', 'item', 'description', 'product'],
-  length: ['uzunluk', 'boy', 'en uzun', 'length', 'l'],
-  width: ['genişlik', 'genislik', 'en', 'width', 'w'],
-  height: ['yükseklik', 'yukseklik', 'height', 'h'],
-  weight: ['ağırlık', 'agirlik', 'kg', 'weight', 'brüt', 'brut', 'gross'],
-  quantity: ['adet', 'miktar', 'qty', 'quantity', 'count', 'pcs'],
-  stackable: ['istif', 'istiflenebilir', 'üstüne konur', 'stackable', 'stack'],
-  rotatable: ['döndür', 'dondur', 'döndürülebilir', 'rotatable', 'rotate'],
-  stop: ['durak', 'teslimat', 'sıra', 'sira', 'stop', 'drop', 'delivery'],
-  kind: ['tür', 'tur', 'tip', 'kind', 'type'],
+  name: ['ad', 'adı', 'ürün', 'urun', 'yük', 'yuk', 'açıklama', 'name', 'item', 'description', 'product', '品名', '名称', '货物', '货品', '商品'],
+  length: ['uzunluk', 'boy', 'en uzun', 'length', 'l', '长', '长度', '箱长'],
+  width: ['genişlik', 'genislik', 'en', 'width', 'w', '宽', '宽度', '箱宽'],
+  height: ['yükseklik', 'yukseklik', 'height', 'h', '高', '高度', '箱高'],
+  weight: ['ağırlık', 'agirlik', 'kg', 'weight', 'brüt', 'brut', 'gross', '重量', '毛重', '单件重量', '单重'],
+  quantity: ['adet', 'miktar', 'qty', 'quantity', 'count', 'pcs', '数量', '件数', '箱数'],
+  stackable: ['istif', 'istiflenebilir', 'üstüne konur', 'stackable', 'stack', '可堆叠', '堆叠', '叠放'],
+  rotatable: ['döndür', 'dondur', 'döndürülebilir', 'rotatable', 'rotate', '可旋转', '旋转', '允许旋转'],
+  stop: ['durak', 'teslimat', 'sıra', 'sira', 'stop', 'drop', 'delivery', '卸货点', '站点', '卸货顺序'],
+  kind: ['tür', 'tur', 'tip', 'kind', 'type', '类型', '种类', '包装类型'],
 };
 
 const norm = (s: string) => s.trim().toLocaleLowerCase('tr').replace(/\s*\(.*?\)\s*/g, '').replace(/\s+/g, ' ');
@@ -60,17 +60,17 @@ function parseBool(raw: string | undefined, fallback: boolean): boolean {
   if (raw === undefined) return fallback;
   const v = norm(raw);
   if (!v) return fallback;
-  if (['evet', 'e', 'yes', 'y', 'true', '1', 'x', '✓', 'var'].includes(v)) return true;
-  if (['hayır', 'hayir', 'h', 'no', 'n', 'false', '0', '-', 'yok'].includes(v)) return false;
+  if (['evet', 'e', 'yes', 'y', 'true', '1', 'x', '✓', 'var', '是', '可', '可以', '允许'].includes(v)) return true;
+  if (['hayır', 'hayir', 'h', 'no', 'n', 'false', '0', '-', 'yok', '否', '不可', '不可以', '禁止'].includes(v)) return false;
   return fallback;
 }
 
 function inferKind(name: string, l: number, w: number, h: number, given?: string): ItemKind {
   const g = given ? norm(given) : '';
-  if (g.startsWith('palet') || g.startsWith('pallet')) return 'pallet';
-  if (g.startsWith('uzun') || g.startsWith('long')) return 'long';
-  if (g.startsWith('koli') || g.startsWith('box') || g.startsWith('kutu')) return 'box';
-  if (/palet|pallet/i.test(name)) return 'pallet';
+  if (g.startsWith('palet') || g.startsWith('pallet') || g.includes('托盘') || g.includes('卡板')) return 'pallet';
+  if (g.startsWith('uzun') || g.startsWith('long') || g.includes('长件') || g.includes('长货')) return 'long';
+  if (g.startsWith('koli') || g.startsWith('box') || g.startsWith('kutu') || g.includes('纸箱') || g.includes('箱')) return 'box';
+  if (/palet|pallet|托盘|打托|卡板/i.test(name)) return 'pallet';
   return Math.max(l, w) >= 3 * Math.max(Math.min(l, w), h) && Math.max(l, w) >= 1800 ? 'long' : 'box';
 }
 
@@ -158,17 +158,21 @@ export function parseTable(text: string, unit: LengthUnit, colorOffset = 0): Par
   return { items, skipped };
 }
 
-export function tableHeaders(lang: 'tr' | 'en'): string[] {
-  return lang === 'tr'
-    ? ['Ad', 'Uzunluk (mm)', 'Genişlik (mm)', 'Yükseklik (mm)', 'Ağırlık (kg)', 'Adet', 'İstiflenebilir', 'Döndürülebilir', 'Durak']
-    : ['Name', 'Length (mm)', 'Width (mm)', 'Height (mm)', 'Weight (kg)', 'Qty', 'Stackable', 'Rotatable', 'Stop'];
+export function tableHeaders(lang: 'tr' | 'en' | 'zh'): string[] {
+  if (lang === 'tr') {
+    return ['Ad', 'Uzunluk (mm)', 'Genişlik (mm)', 'Yükseklik (mm)', 'Ağırlık (kg)', 'Adet', 'İstiflenebilir', 'Döndürülebilir', 'Durak'];
+  }
+  if (lang === 'zh') {
+    return ['品名', '长 (mm)', '宽 (mm)', '高 (mm)', '单件重量 (kg)', '数量', '可堆叠', '可旋转', '卸货点'];
+  }
+  return ['Name', 'Length (mm)', 'Width (mm)', 'Height (mm)', 'Weight (kg)', 'Qty', 'Stackable', 'Rotatable', 'Stop'];
 }
 
 /** CSV with BOM; `;` and Turkish booleans for Turkish Excel. Formula injection is neutralised. */
-export function toCsv(items: CargoItem[], lang: 'tr' | 'en'): string {
+export function toCsv(items: CargoItem[], lang: 'tr' | 'en' | 'zh'): string {
   const sep = lang === 'tr' ? ';' : ',';
-  const yes = lang === 'tr' ? 'Evet' : 'Yes';
-  const no = lang === 'tr' ? 'Hayır' : 'No';
+  const yes = lang === 'tr' ? 'Evet' : lang === 'zh' ? '是' : 'Yes';
+  const no = lang === 'tr' ? 'Hayır' : lang === 'zh' ? '否' : 'No';
   const cell = (v: string | number) => {
     let s = String(v);
     if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;

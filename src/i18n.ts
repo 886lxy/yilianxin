@@ -1,6 +1,6 @@
 import type { ItemKind, UnplacedReason } from './lib/types';
 
-export type Lang = 'tr' | 'en';
+export type Lang = 'tr' | 'en' | 'zh';
 
 const tr = {
   appName: 'Yük Planı',
@@ -273,14 +273,153 @@ const en: Dict = {
   },
 };
 
-export const dictionaries: Record<Lang, Dict> = { tr, en };
+const zh: Dict = {
+  appName: 'Yük Planı',
+  tagline: '卡车、挂车与集装箱 3D 装柜规划',
+  planTitle: '方案名称',
+  planTitlePlaceholder: '例如：宁波 – 洛杉矶 40HQ 出货',
+  vehicle: '车型 / 柜型',
+  presets: {
+    tir: '篷布半挂车 (13.6 m)',
+    tirMega: 'Mega 加高半挂车 (13.6 m, 内高 3.0 m)',
+    truck: '厢式货车 (8 m 车厢)',
+    van: '轻型厢式车 (Van)',
+    c20: "20' GP 标准集装箱",
+    c40: "40' GP 标准集装箱",
+    c40hc: "40' HQ 高柜集装箱",
+    custom: '自定义尺寸',
+  },
+  presetNote: '以上为典型内部净尺寸，请根据实际车厢或集装箱内径微调。',
+  length: '长',
+  width: '宽',
+  height: '高',
+  payload: '最大载重',
+  kingpin: '牵引销距前壁',
+  axle: '后轴组中心距前壁',
+  advanced: '轴荷估算尺寸参数',
+  mm: 'mm',
+  kg: 'kg',
+  cargo: '货物清单',
+  addPallet: '欧标托盘',
+  addIndustrial: '工业托盘',
+  addBox: '纸箱',
+  addLong: '长件货物',
+  addFrom: '添加货物',
+  importPaste: '从 Excel 粘贴',
+  exportCsv: '导出清单 (CSV)',
+  clearCargo: '清空清单',
+  loadSample: '加载示例货物',
+  emptyCargo: '暂无货物。请从上方添加托盘或纸箱，或从 Excel 粘贴装箱清单。',
+  itemName: '品名',
+  qty: '数量',
+  unitWeight: '单件重量',
+  stop: '卸货点',
+  stackable: '顶面可堆叠',
+  rotatable: '允许 90° 旋转',
+  remove: (name) => `删除 ${name}`,
+  kindLabel: { pallet: '托盘', box: '纸箱', long: '长件' },
+  placedOf: (placed, total) => `已装 ${placed}/${total}`,
+  options: '装柜规则',
+  respectStops: '按卸货顺序装柜（先卸后装）',
+  respectStopsHelp: '第 1 卸货点的货物最靠近柜门，绝不让后卸货物挡住先卸货物。',
+  minSupport: '上层堆叠货物最小底面支撑率',
+  views: { iso: '3D', top: '俯视', side: '侧视', rear: '尾门' },
+  viewLabel: '视角',
+  colorBy: '配色',
+  lookLabel: '渲染模式',
+  lookReal: '拟真',
+  lookSchematic: '线框图',
+  colorItem: '按货物',
+  colorStop: '按卸货点',
+  step: '装柜步骤',
+  stepOf: (n, total) => `${n} / ${total}`,
+  play: '播放装柜过程',
+  pause: '暂停',
+  planning: '正在计算排柜…',
+  ruler: '车厢长度标尺',
+  ldm: 'LDM',
+  ldmHelp: '装载米数（LDM）：已占用的车厢长度（按 2.4 m 全宽折算）。',
+  front: '前端（车头/柜内）',
+  door: '尾门（柜门）',
+  cog: '重心位置',
+  kingpinShort: '牵引销',
+  axleShort: '车轴',
+  stats: {
+    units: '已装件数',
+    volume: '容积利用率',
+    weight: '装柜总重',
+    balance: '重心平衡',
+  },
+  balanceText: { ok: '平衡良好', watch: '需留意', bad: '偏载失衡' },
+  lateral: (mm, side) => `横向偏移 ${mm} mm（${side}）`,
+  left: '偏左',
+  right: '偏右',
+  center: '居中',
+  cogFromFront: (m, pct) => `重心距前端 ${m} m (${pct}%)`,
+  axleSplit: (kp, ax) => `预估轴荷分配：牵引销 ${kp} kg，车轴组 ${ax} kg`,
+  negativeKingpin: '货物过于集中在车轴后方，牵引销载荷为负，请将重货前移。',
+  estimateNote: '重心与轴荷仅为货物本身估算值，不含车辆自重及法规限重。',
+  unplacedTitle: (n) => `有 ${n} 件货物未能装入`,
+  reasons: {
+    tooLarge: '尺寸超出车厢/集装箱内部空间',
+    overweight: '超出最大载重限制',
+    noSpace: '剩余空间不足',
+    invalid: '尺寸或数量无效',
+  },
+  allLoaded: '全部货物均已装入。',
+  print: '打印 / PDF',
+  share: '分享链接',
+  copied: '链接已复制',
+  shareFailed: '复制失败，请直接复制地址栏中的链接。',
+  sharedLoaded: '已打开分享的装柜方案。',
+  newPlan: '新建方案',
+  language: '语言',
+  theme: '主题',
+  themes: { system: '跟随系统', light: '浅色', dark: '深色' },
+  privacy: '装柜方案仅保存在当前浏览器本地，不会上传至任何服务器。',
+  footer: '开源项目 · MIT 协议',
+  hover: (name, stop) => `${name} · 第 ${stop} 卸货点`,
+  position: (x, y, z) => `距前 ${x} m，距左 ${y} m，距底 ${z} m`,
+  import: {
+    title: '从 Excel 导入货物清单',
+    help: '在 Excel 或在线表格中选中单元格复制并粘贴到此处。若包含表头行会自动按列名识别；若无表头请按以下列顺序排列：',
+    unit: '尺寸单位',
+    file: '或选择 CSV 文件',
+    preview: (n) => `将读取 ${n} 行数据`,
+    skipped: (rows) => `以下无法识别尺寸的行将被跳过：${rows}`,
+    append: '追加到清单',
+    replace: '替换现有清单',
+    cancel: '取消',
+    template: '下载 CSV 模板',
+  },
+  printPlan: {
+    title: '装柜计划单',
+    date: '日期',
+    vehicle: '车型/柜型',
+    topView: '俯视图（右侧为柜门/尾门）',
+    sideView: '侧视图',
+    sequence: '装柜作业顺序',
+    order: '序号',
+    item: '货物名称',
+    position: '摆放位置',
+    unloadOrder: '卸货顺序：第 1 卸货点最靠近柜门，优先卸货。',
+    signature: '装柜人 / 司机签字',
+    generated: '由 Yük Planı 生成',
+  },
+};
+
+export const dictionaries: Record<Lang, Dict> = { tr, en, zh };
 
 export function detectLang(): Lang {
-  return typeof navigator !== 'undefined' && navigator.language.toLowerCase().startsWith('tr') ? 'tr' : 'en';
+  if (typeof navigator === 'undefined') return 'en';
+  const l = navigator.language.toLowerCase();
+  if (l.startsWith('zh')) return 'zh';
+  if (l.startsWith('tr')) return 'tr';
+  return 'en';
 }
 
 export function formatters(lang: Lang) {
-  const locale = lang === 'tr' ? 'tr-TR' : 'en-US';
+  const locale = lang === 'tr' ? 'tr-TR' : lang === 'zh' ? 'zh-CN' : 'en-US';
   const int = new Intl.NumberFormat(locale, { maximumFractionDigits: 0 });
   const dec1 = new Intl.NumberFormat(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const dec2 = new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 });

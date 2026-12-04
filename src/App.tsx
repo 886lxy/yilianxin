@@ -10,7 +10,7 @@ import { download } from './download';
 import { usePlan, useStored } from './hooks';
 import { detectLang, dictionaries, type Lang } from './i18n';
 import { DEFAULT_OPTIONS } from './lib/pack';
-import { itemFromTemplate, sampleItems, vehiclePreset } from './lib/presets';
+import { itemFromTemplate, sampleItems, translateDefaultItemNames, vehiclePreset } from './lib/presets';
 import { decodeState, encodeState } from './lib/share';
 import { toCsv } from './lib/table';
 import type { CargoItem, PlanOptions, Vehicle } from './lib/types';
@@ -20,7 +20,7 @@ type Theme = 'system' | 'light' | 'dark';
 // three.js is most of the bundle; the sidebar and plan work before it arrives.
 const Viewer3D = lazy(() => import('./components/Viewer3D').then((m) => ({ default: m.Viewer3D })));
 
-const isLang = (v: unknown): v is Lang => v === 'tr' || v === 'en';
+const isLang = (v: unknown): v is Lang => v === 'tr' || v === 'en' || v === 'zh';
 const isTheme = (v: unknown): v is Theme => v === 'system' || v === 'light' || v === 'dark';
 const isString = (v: unknown): v is string => typeof v === 'string';
 const isVehicle = (v: unknown): v is Vehicle =>
@@ -132,7 +132,12 @@ export default function App() {
     }
   };
 
-  const fileSlug = (title || t.appName).toLocaleLowerCase('tr').replace(/[^a-z0-9ğüşıöç]+/gi, '-').replace(/^-|-$/g, '') || 'yuk-plani';
+  const fileSlug = (title || t.appName).toLocaleLowerCase('tr').replace(/[^a-z0-9ğüşıöç\u4e00-\u9fa5]+/gi, '-').replace(/^-|-$/g, '') || 'yuk-plani';
+
+  const changeLang = (next: Lang) => {
+    setLang(next);
+    setItems((list) => translateDefaultItemNames(list, next));
+  };
 
   return (
     <div className="app">
@@ -152,9 +157,9 @@ export default function App() {
             {t.share}
           </button>
           <div className="seg" role="group" aria-label={t.language}>
-            {(['tr', 'en'] as const).map((l) => (
-              <button key={l} type="button" aria-pressed={lang === l} onClick={() => setLang(l)} lang={l}>
-                {l.toUpperCase()}
+            {(['tr', 'en', 'zh'] as const).map((l) => (
+              <button key={l} type="button" aria-pressed={lang === l} onClick={() => changeLang(l)} lang={l}>
+                {l === 'zh' ? '中文' : l.toUpperCase()}
               </button>
             ))}
           </div>

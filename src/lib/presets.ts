@@ -69,16 +69,46 @@ export function itemFromTemplate(templateId: string, name: string, index: number
   };
 }
 
+const SAMPLE_NAMES: readonly { tr: string; en: string; zh: string }[] = [
+  { tr: 'Akü 72Ah (40 adet/palet)', en: 'Battery 72Ah (40 per pallet)', zh: '蓄电池 72Ah (40件/托盘)' },
+  { tr: 'Lastik 205/55 R16 (paletli)', en: 'Tyres 205/55 R16 (palletised)', zh: '轮胎 205/55 R16 (打托)' },
+  { tr: 'Fren balatası kolisi', en: 'Brake pad carton', zh: '刹车片纸箱' },
+  { tr: 'Yağ filtresi kolisi', en: 'Oil filter carton', zh: '机油滤清器纸箱' },
+  { tr: 'Egzoz borusu (demet)', en: 'Exhaust pipes (bundle)', zh: '排气管 (捆装)' },
+  { tr: 'Motor yağı 5W-30 (paletli)', en: 'Engine oil 5W-30 (palletised)', zh: '机油 5W-30 (打托)' },
+];
+
+const TEMPLATE_PREFIXES: readonly { tr: string; en: string; zh: string }[] = [
+  { tr: 'Euro palet', en: 'Euro pallet', zh: '欧标托盘' },
+  { tr: 'Endüstriyel palet', en: 'Industrial pallet', zh: '工业托盘' },
+  { tr: 'Koli', en: 'Carton', zh: '纸箱' },
+  { tr: 'Uzun yük', en: 'Long item', zh: '长件货物' },
+];
+
+/** Translates built-in sample/template item names when switching UI language, leaving custom names untouched. */
+export function translateDefaultItemNames(items: CargoItem[], lang: 'tr' | 'en' | 'zh'): CargoItem[] {
+  return items.map((item) => {
+    const sampleMatch = SAMPLE_NAMES.find((s) => s.tr === item.name || s.en === item.name || s.zh === item.name);
+    if (sampleMatch) return { ...item, name: sampleMatch[lang] };
+    for (const p of TEMPLATE_PREFIXES) {
+      for (const from of [p.tr, p.en, p.zh]) {
+        const m = new RegExp(`^${from}\\s+(\\d+)$`).exec(item.name);
+        if (m) return { ...item, name: `${p[lang]} ${m[1]}` };
+      }
+    }
+    return item;
+  });
+}
+
 /** A realistic mixed shipment so the 3D view is never empty on first visit. Fictional. */
-export function sampleItems(lang: 'tr' | 'en'): CargoItem[] {
-  const tr = lang === 'tr';
+export function sampleItems(lang: 'tr' | 'en' | 'zh'): CargoItem[] {
   const rows: Omit<CargoItem, 'id' | 'color'>[] = [
-    { name: tr ? 'Akü 72Ah (40 adet/palet)' : 'Battery 72Ah (40 per pallet)', kind: 'pallet', length: 1200, width: 800, height: 1050, weight: 720, quantity: 8, stackable: false, rotatable: true, stop: 2 },
-    { name: tr ? 'Lastik 205/55 R16 (paletli)' : 'Tyres 205/55 R16 (palletised)', kind: 'pallet', length: 1200, width: 1000, height: 1800, weight: 380, quantity: 6, stackable: false, rotatable: true, stop: 2 },
-    { name: tr ? 'Fren balatası kolisi' : 'Brake pad carton', kind: 'box', length: 600, width: 400, height: 400, weight: 18, quantity: 60, stackable: true, rotatable: true, stop: 1 },
-    { name: tr ? 'Yağ filtresi kolisi' : 'Oil filter carton', kind: 'box', length: 400, width: 300, height: 300, weight: 7, quantity: 80, stackable: true, rotatable: true, stop: 1 },
-    { name: tr ? 'Egzoz borusu (demet)' : 'Exhaust pipes (bundle)', kind: 'long', length: 2400, width: 400, height: 300, weight: 35, quantity: 12, stackable: true, rotatable: false, stop: 3 },
-    { name: tr ? 'Motor yağı 5W-30 (paletli)' : 'Engine oil 5W-30 (palletised)', kind: 'pallet', length: 1200, width: 800, height: 900, weight: 860, quantity: 6, stackable: false, rotatable: true, stop: 3 },
+    { name: SAMPLE_NAMES[0]![lang], kind: 'pallet', length: 1200, width: 800, height: 1050, weight: 720, quantity: 8, stackable: false, rotatable: true, stop: 2 },
+    { name: SAMPLE_NAMES[1]![lang], kind: 'pallet', length: 1200, width: 1000, height: 1800, weight: 380, quantity: 6, stackable: false, rotatable: true, stop: 2 },
+    { name: SAMPLE_NAMES[2]![lang], kind: 'box', length: 600, width: 400, height: 400, weight: 18, quantity: 60, stackable: true, rotatable: true, stop: 1 },
+    { name: SAMPLE_NAMES[3]![lang], kind: 'box', length: 400, width: 300, height: 300, weight: 7, quantity: 80, stackable: true, rotatable: true, stop: 1 },
+    { name: SAMPLE_NAMES[4]![lang], kind: 'long', length: 2400, width: 400, height: 300, weight: 35, quantity: 12, stackable: true, rotatable: false, stop: 3 },
+    { name: SAMPLE_NAMES[5]![lang], kind: 'pallet', length: 1200, width: 800, height: 900, weight: 860, quantity: 6, stackable: false, rotatable: true, stop: 3 },
   ];
   return rows.map((r, i) => ({ ...r, id: newItemId(), color: ITEM_COLORS[i % ITEM_COLORS.length]! }));
 }

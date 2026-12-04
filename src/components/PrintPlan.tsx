@@ -49,7 +49,7 @@ export function PrintPlan({ title, vehicle, result, items, t, lang }: Props) {
   const groups = groupSequence(result.placements);
   const stops = [...new Set(result.placements.map((p) => p.stop))].sort((a, b) => a - b);
   const L = vehicle.length;
-  const today = new Date().toLocaleDateString(lang === 'tr' ? 'tr-TR' : 'en-GB');
+  const today = new Date().toLocaleDateString(lang === 'tr' ? 'tr-TR' : lang === 'zh' ? 'zh-CN' : 'en-GB');
 
   return (
     <article className="print-plan" aria-hidden="true">
