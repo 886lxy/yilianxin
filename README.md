@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://harunnkcnn.github.io/yuk-plani/"><b>Live demo</b></a> ·
+  <a href="https://886lxy.github.io/yuk-plani/"><b>Live demo</b></a> ·
   <a href="README.tr.md">Türkçe</a> ·
   <a href="#features">Features</a> ·
   <a href="#how-the-planner-works">How it works</a> ·
@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/harunnkcnn/yuk-plani/actions/workflows/ci.yml"><img src="https://github.com/harunnkcnn/yuk-plani/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/886lxy/yuk-plani/actions/workflows/ci.yml"><img src="https://github.com/886lxy/yuk-plani/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-f2b10c" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/backend-none-2c7a4d" alt="No backend">
 </p>
@@ -119,7 +119,7 @@ Every test plan is checked by an independent validator for bounds, overlap, supp
 Requirements: Node.js 22+.
 
 ```bash
-git clone https://github.com/harunnkcnn/yuk-plani.git
+git clone https://github.com/886lxy/yuk-plani.git
 cd yuk-plani
 npm ci
 npm run dev        # http://localhost:5173
@@ -150,8 +150,8 @@ src/components/      3D view (three.js, loaded on demand), ruler, cargo list, pr
 - [ ] Load securing hints (gaps, straps, airbags)
 - [ ] Installable offline app (PWA)
 
-Ideas and real loads that plan badly are welcome as [issues](https://github.com/harunnkcnn/yuk-plani/issues). A share link reproduces a plan exactly.
+Ideas and real loads that plan badly are welcome as [issues](https://github.com/886lxy/yuk-plani/issues). A share link reproduces a plan exactly.
 
 ## License and credits
 
-[MIT](LICENSE) © Harun. Third-party components keep their own licenses; see [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md). Vehicle dimensions are typical values; the sample load is fictional.
+[MIT](LICENSE) © 886lxy. Third-party components keep their own licenses; see [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md). Vehicle dimensions are typical values; the sample load is fictional.

@@ -310,7 +310,7 @@ export default function App() {
           {result && <Summary vehicle={vehicle} result={result} items={items} t={t} lang={lang} />}
           <footer className="site-foot">
             <span>{t.footer}</span>
-            <a href="https://github.com/harunnkcnn/yuk-plani">GitHub</a>
+            <a href="https://github.com/886lxy/yuk-plani">GitHub</a>
           </footer>
         </main>
       </div>

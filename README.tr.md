@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://harunnkcnn.github.io/yuk-plani/"><b>Canlı demo</b></a> ·
+  <a href="https://886lxy.github.io/yuk-plani/"><b>Canlı demo</b></a> ·
   <a href="README.md">English</a> ·
   <a href="#özellikler">Özellikler</a> ·
   <a href="#planlayıcı-nasıl-çalışır">Nasıl çalışır</a> ·
@@ -18,7 +18,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/harunnkcnn/yuk-plani/actions/workflows/ci.yml"><img src="https://github.com/harunnkcnn/yuk-plani/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/886lxy/yuk-plani/actions/workflows/ci.yml"><img src="https://github.com/886lxy/yuk-plani/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/lisans-MIT-f2b10c" alt="MIT lisansı"></a>
   <img src="https://img.shields.io/badge/sunucu-yok-2c7a4d" alt="Sunucu yok">
 </p>
@@ -119,7 +119,7 @@ Testlerdeki her plan; kasa sınırı, çakışma, destek, istiflenebilirlik, kap
 Gereksinim: Node.js 22+.
 
 ```bash
-git clone https://github.com/harunnkcnn/yuk-plani.git
+git clone https://github.com/886lxy/yuk-plani.git
 cd yuk-plani
 npm ci
 npm run dev        # http://localhost:5173
@@ -150,8 +150,8 @@ src/components/      3D görünüm (three.js, gerektiğinde yüklenir), cetvel, 
 - [ ] Yük emniyeti ipuçları (boşluk, spanzet, hava yastığı)
 - [ ] Çevrim dışı kurulabilir uygulama (PWA)
 
-Fikirler ve kötü planlanan gerçek yükler [issue](https://github.com/harunnkcnn/yuk-plani/issues) olarak çok değerli. Paylaşım linki bir planı birebir yeniden üretir.
+Fikirler ve kötü planlanan gerçek yükler [issue](https://github.com/886lxy/yuk-plani/issues) olarak çok değerli. Paylaşım linki bir planı birebir yeniden üretir.
 
 ## Lisans ve teşekkür
 
-[MIT](LICENSE) © Harun. Üçüncü taraf bileşenler kendi lisanslarını korur; bkz. [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md). Araç ölçüleri tipik değerlerdir; örnek yük kurgusaldır.
+[MIT](LICENSE) © 886lxy. Üçüncü taraf bileşenler kendi lisanslarını korur; bkz. [THIRD_PARTY_NOTICES](THIRD_PARTY_NOTICES.md). Araç ölçüleri tipik değerlerdir; örnek yük kurgusaldır.
